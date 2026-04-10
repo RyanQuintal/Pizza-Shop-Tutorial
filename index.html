@@ -89,6 +89,40 @@
 
     .nav-links .menu-btn:hover { background: #a01f16; color: #fff; }
 
+    /* ── Heat waves ───────────────────────────────────────────── */
+    .menu-btn-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .hw {
+      position: absolute;
+      bottom: calc(100% + 4px);
+      width: 2px;
+      border-radius: 9999px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .menu-btn-wrap:hover .hw1 { animation: heatRise 0.95s ease-in infinite -0.0s;  background: rgba(255, 80, 30, 0.7);  left: 18%; }
+    .menu-btn-wrap:hover .hw2 { animation: heatRise 1.15s ease-in infinite -0.38s; background: rgba(255,150, 60, 0.6);  left: 36%; }
+    .menu-btn-wrap:hover .hw3 { animation: heatRise 0.88s ease-in infinite -0.62s; background: rgba(255, 80, 30, 0.7);  left: 55%; }
+    .menu-btn-wrap:hover .hw4 { animation: heatRise 1.05s ease-in infinite -0.2s;  background: rgba(255,130, 50, 0.55); left: 74%; }
+
+    .hw1 { left: 18%; }
+    .hw2 { left: 36%; }
+    .hw3 { left: 55%; }
+    .hw4 { left: 74%; }
+
+    @keyframes heatRise {
+      0%   { height: 12px; opacity: 0.9; transform: translateY(0)     translateX(0px)  scaleX(1);   }
+      20%  {               opacity: 0.85; transform: translateY(-8px)  translateX(3px)  scaleX(1.5); }
+      40%  {               opacity: 0.7;  transform: translateY(-17px) translateX(-3px) scaleX(0.7); }
+      60%  {               opacity: 0.45; transform: translateY(-26px) translateX(2px)  scaleX(1.4); }
+      80%  {               opacity: 0.2;  transform: translateY(-34px) translateX(-2px) scaleX(0.9); }
+      100% { height:  6px; opacity: 0;    transform: translateY(-44px) translateX(0px)  scaleX(1);   }
+    }
+
     /* ── Hero ─────────────────────────────────────────────────── */
     .hero {
       min-height: 100vh;
@@ -516,7 +550,13 @@
       Neapolitan tradition meets Rocky Mountain spirit. Wood-fired pies, fresh Colorado ingredients, and old-world Italian heart — right in the heart of Denver.
     </p>
     <div class="hero-cta">
-      <button class="btn btn-primary" onclick="openMenu(event)">See Our Menu</button>
+      <span class="menu-btn-wrap">
+        <button class="btn btn-primary" onclick="openMenu(event)">See Our Menu</button>
+        <span class="hw hw1"></span>
+        <span class="hw hw2"></span>
+        <span class="hw hw3"></span>
+        <span class="hw hw4"></span>
+      </span>
       <a href="#about" class="btn btn-outline">Our Story</a>
     </div>
   </section>
